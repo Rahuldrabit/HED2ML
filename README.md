@@ -2,9 +2,6 @@
 
 **A semantic event-to-tensor compiler and cross-dataset task harmonizer for BIDS/NWB + HED to PyTorch.**
 
-> **Status:** Early RFC / Seed Prototype for **INCF Google Summer of Code (GSoC) 2027**
-> **Looking for:** Feedback and co-mentors from the HED, BIDS, NWB (`ndx-hed`), and Braindecode/EEGDash communities.
-
 ## Why HED2ML?
 
 The INCF ecosystem already standardizes event semantics (HED 8.x and HED-SCORE 2.0.0+) and provides PyTorch-native electrophysiology loaders (EEGDash/Braindecode). Cross-dataset ML pipelines still hand-code fragile dataset-specific integer mappings such as `S 11 -> 0` or `stim_left -> 1`.
@@ -25,40 +22,6 @@ pip install -e ".[dev]"
 python examples/quickstart.py
 pytest
 ```
-
-## Minimal Example
-
-```python
-from hed2ml import HedEventCompiler
-
-compiler = HedEventCompiler.from_bids_dataset_description(
-    "examples/toy_bids_eeg/dataset_description.json"
-)
-batch = compiler.compile_events(
-    events_tsv="examples/toy_bids_eeg/sub-01_task-demo_events.tsv",
-    sidecar_json="examples/toy_bids_eeg/task-demo_events.json",
-    sfreq=250.0,
-    n_samples=2500,
-    subject_id="sub-01",
-    task="demo",
-)
-
-print("Vocabulary:", batch.vocab)
-print("Targets shape:", batch.targets.shape)
-print("Artifact mask sum:", batch.artifact_mask.sum())
-```
-
-## Roadmap (GSoC 2027)
-
-- [x] Seed prototype: BIDS sidecar assembly, hierarchical multi-hot targets, sample-level artifact mask
-- [ ] Phase 1: Full BIDS inheritance resolution, `Def`/`Def-expand` handling, NWB `TimeIntervals` (`ndx-hed`) reader
-- [ ] Phase 2: HED-SCORE 2.0.0+ clinical/modulator tagging and provenance-preserving split checks
-- [ ] Phase 3: Braindecode/EEGDash wrappers, PyG event graphs, text-prompt templates
-- [ ] Phase 4: CPU/single-GPU tutorials for OpenNeuro and `hed-examples` datasets
-
-## Contributing and AI Use Policy
-
-See the GSoC 2027 discussions on [INCF NeuroStars](https://neurostars.org/c/gsoc/5) or open an issue here. Contributors may use AI assistants for learning and boilerplate if they disclose non-trivial AI assistance and take full authorship and verification responsibility for every submitted line.
 
 ## License
 
