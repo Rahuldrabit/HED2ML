@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hed2ml"
+version = "0.1.0"
+description = "Semantic event-to-tensor compiler for BIDS/NWB + HED annotations into PyTorch."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Rahul Drabit Chowdhury", email = "rahuldrabit@gmail.com"}]
+dependencies = [
+    "hedtools>=1.3.0",
+    "torch>=2.1",
+    "pandas>=2.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["hed2ml*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

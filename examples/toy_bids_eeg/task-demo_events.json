@@ -1,0 +1,15 @@
+{
+  "trial_type": {
+    "Description": "Example cognitive task and artifact events for HED2ML quickstart.",
+    "Levels": {
+      "visual_target": "Visual stimulus presentation",
+      "button_press": "Participant presses response button",
+      "blink_artifact": "Eye blink biological artifact segment"
+    },
+    "HED": {
+      "visual_target": "Sensory-event, Experimental-stimulus, Visual-presentation",
+      "button_press": "Agent-action, Participant-response, Press",
+      "blink_artifact": "Data-feature, Biological-artifact"
+    }
+  }
+}

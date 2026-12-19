@@ -1,0 +1,5 @@
+{
+  "Name": "HED2ML Toy BIDS-EEG Fixture",
+  "BIDSVersion": "1.10.1",
+  "HEDVersion": "8.4.0"
+}

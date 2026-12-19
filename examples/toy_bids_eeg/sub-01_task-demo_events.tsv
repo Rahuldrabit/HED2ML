@@ -1,0 +1,4 @@
+onset	duration	trial_type
+1.0	0.5	visual_target
+1.8	0.2	button_press
+4.0	0.4	blink_artifact
